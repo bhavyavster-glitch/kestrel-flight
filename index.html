@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kestrel VX-9 — Supersonic Flight Simulation</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1118'/%3E%3Cpath d='M16 4l4 11 8 6-2 2-6-3-2 7-2-2-2 2-2-7-6 3-2-2 8-6z' fill='%2342f59b'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Real-time 3D supersonic flight simulation built with Three.js, TypeScript, WebGL2, custom GLSL shaders, and 120 Hz quaternion flight physics."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene-canvas" aria-label="3D supersonic flight simulation viewport"></canvas>
+
+      <div id="hud-root" aria-live="off"></div>
+
+      <header class="top-bar">
+        <div class="brand-badge">
+          <h1>KESTREL VX-9</h1>
+          <span class="stage-pill">STAGE 1 · FLAT GROUND</span>
+        </div>
+
+        <div class="top-actions">
+          <div class="camera-strip" role="group" aria-label="Camera mode">
+            <button type="button" data-camera="chase" class="chip active">Chase</button>
+            <button type="button" data-camera="cockpit" class="chip">Cockpit</button>
+            <button type="button" data-camera="flyby" class="chip">Fly-by</button>
+            <button type="button" data-camera="tower" class="chip">Tower</button>
+          </div>
+          <button type="button" id="btn-help" class="chip" aria-expanded="false" aria-controls="controls-drawer">
+            Controls <kbd>H</kbd>
+          </button>
+          <button type="button" id="btn-debug" class="chip accent" aria-expanded="false" aria-controls="debug-panel">
+            Debug <kbd>`</kbd>
+          </button>
+        </div>
+      </header>
+
+      <section id="controls-drawer" class="controls-drawer hidden" aria-label="Flight controls">
+        <h2>Flight Controls</h2>
+        <dl class="key-grid">
+          <dt><kbd>W</kbd> / <kbd>S</kbd> or <kbd>↑</kbd> / <kbd>↓</kbd></dt><dd>Pitch down / up</dd>
+          <dt><kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd></dt><dd>Roll left / right</dd>
+          <dt><kbd>Q</kbd> / <kbd>E</kbd></dt><dd>Yaw / nose-wheel steering</dd>
+          <dt><kbd>Shift</kbd> / <kbd>Z</kbd></dt><dd>Throttle up / down (hold)</dd>
+          <dt><kbd>Tab</kbd></dt><dd>Afterburner toggle / max MIL</dd>
+          <dt><kbd>X</kbd></dt><dd>Airbrake (hold)</dd>
+          <dt><kbd>G</kbd></dt><dd>Landing gear toggle</dd>
+          <dt><kbd>F</kbd></dt><dd>Flaps cycle (0 / 1 / 2)</dd>
+          <dt><kbd>B</kbd></dt><dd>Wheel brakes toggle</dd>
+          <dt><kbd>C</kbd></dt><dd>Cycle camera view</dd>
+          <dt><kbd>R</kbd></dt><dd>Reset to runway</dd>
+          <dt><kbd>Mouse drag</kbd></dt><dd>Orbit camera (chase)</dd>
+        </dl>
+        <p class="gamepad-status" id="gamepad-status">Gamepad: not connected</p>
+      </section>
+
+      <aside id="debug-panel" class="debug-panel hidden" aria-label="Simulation debug panel"></aside>
+
+      <div id="crash-banner" class="crash-banner hidden" role="alert">
+        <h2>AIRFRAME LOSS</h2>
+        <p id="crash-reason">Impact velocity exceeded structural limits.</p>
+        <button type="button" id="btn-crash-restart" class="chip accent">Restart on Runway <kbd>R</kbd></button>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
